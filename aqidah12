@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengenal Syirik - Media Pembelajaran Akidah Kelas XII</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Edukatif -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HALAMAN PEMBUKA (SPLASH SCREEN) -->
+    <section id="splash-screen" class="splash-container active">
+        <div class="islamic-pattern-overlay"></div>
+        <div class="splash-card animate-fade-up">
+            <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+            <div class="badge-mapel">Pendidikan Agama Islam • Akidah Kelas XII SMA</div>
+            <h1 class="splash-title">MENGENAL SYIRIK</h1>
+            <p class="splash-subtitle">Memahami, Mengidentifikasi, dan Menjauhi Syirik dalam Kehidupan Sehari-hari</p>
+            
+            <div class="teacher-info">
+                <p><i class="fas fa-chalkboard-teacher"></i> Pengampu: <strong>Guru Pendidikan Agama Islam</strong></p>
+                <p><i class="fas fa-school"></i> Satuan Pendidikan: <strong>SMA Negeri / Swasta</strong></p>
+            </div>
+
+            <div class="student-login-box">
+                <input type="text" id="input-nama" placeholder="Masukkan Nama Lengkapmu..." autocomplete="off">
+                <select id="input-kelas">
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="XII IPA 1">XII IPA 1</option>
+                    <option value="XII IPA 2">XII IPA 2</option>
+                    <option value="XII IPS 1">XII IPS 1</option>
+                    <option value="XII IPS 2">XII IPS 2</option>
+                    <option value="XII Agama / Umum">XII Agama / Umum</option>
+                </select>
+            </div>
+
+            <button id="btn-mulai" class="btn-primary-gold" onclick="mulaiBelajar()">
+                <span>MULAI BELAJAR</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- LAYOUT UTAMA APLIKASI -->
+    <div id="main-app" class="app-wrapper hidden">
+        
+        <!-- HEADER / NAVBAR -->
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Buka Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="brand">
+                    <span class="brand-icon"><i class="fas fa-mosque"></i></span>
+                    <div>
+                        <h2>Akidah XII</h2>
+                        <small id="display-user-info">Peserta Didik</small>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="progress-pill" title="Progres Belajar">
+                    <i class="fas fa-chart-line"></i>
+                    <span id="progress-text">0%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- SIDEBAR NAVIGASI -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>Alur Pembelajaran</h3>
+                <button class="close-sidebar" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="nav-list">
+                <button class="nav-item active" data-target="menu-petunjuk" onclick="bukaMenu('menu-petunjuk')">
+                    <i class="fas fa-compass"></i> <span>1. Petunjuk & Tujuan</span>
+                </button>
+                <button class="nav-item" data-target="menu-materi" onclick="bukaMenu('menu-materi')">
+                    <i class="fas fa-book-open"></i> <span>2. Materi Pembelajaran</span>
+                </button>
+                <button class="nav-item" data-target="menu-video" onclick="bukaMenu('menu-video')">
+                    <i class="fas fa-play-circle"></i> <span>3. Video Pembelajaran</span>
+                </button>
+                <button class="nav-item" data-target="menu-kasus" onclick="bukaMenu('menu-kasus')">
+                    <i class="fas fa-search"></i> <span>4. Studi Kasus</span>
+                </button>
+                <button class="nav-item" data-target="menu-game" onclick="bukaMenu('menu-game')">
+                    <i class="fas fa-gamepad"></i> <span>5. Game Edukasi</span>
+                </button>
+                <button class="nav-item" data-target="menu-evaluasi" onclick="bukaMenu('menu-evaluasi')">
+                    <i class="fas fa-clipboard-check"></i> <span>6. Evaluasi (15 Soal)</span>
+                </button>
+                <button class="nav-item" data-target="menu-refleksi" onclick="bukaMenu('menu-refleksi')">
+                    <i class="fas fa-pen-fancy"></i> <span>7. Refleksi Diri</span>
+                </button>
+                <button class="nav-item" data-target="menu-hasil" onclick="bukaMenu('menu-hasil')">
+                    <i class="fas fa-award"></i> <span>8. Hasil Belajar</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn-outline-sm" onclick="resetProgres()">
+                    <i class="fas fa-redo"></i> Reset Data Sesi
+                </button>
+            </div>
+        </aside>
+
+        <!-- OVERLAY MOBILE -->
+        <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content">
+
+            <!-- 1. MENU PETUNJUK PEMBELAJARAN -->
+            <section id="menu-petunjuk" class="content-section active">
+                <div class="section-header">
+                    <span class="tag">Langkah 1</span>
+                    <h1>Petunjuk & Capaian Pembelajaran</h1>
+                    <p>Pahami arah belajar sebelum menyelami materi Akidah tentang Tauhid dan Syirik.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-icon emerald"><i class="fas fa-bullseye"></i></div>
+                        <h3>Capaian Pembelajaran</h3>
+                        <p>Peserta didik mampu memahami pengertian syirik secara bahasa dan istilah, menganalisis kedudukan tauhid serta larangan syirik dalam Al-Qur'an, membedakan jenis-jenis syirik, serta mengidentifikasi contoh perilaku syirik dalam kehidupan sehari-hari dengan sikap kritis dan bijaksana.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon gold"><i class="fas fa-list-check"></i></div>
+                        <h3>Tujuan Pembelajaran</h3>
+                        <ul class="styled-list">
+                            <li>Menjelaskan hakikat tauhid dan bahaya syirik bagi keimanan.</li>
+                            <li>Membedakan karakteristik Syirik Besar (<em>Akbar</em>) dan Syirik Kecil (<em>Asghar</em>).</li>
+                            <li>Menganalisis fenomena budaya dan kebiasaan remaja dari sudut pandang akidah tanpa mudah mengkafirkan sesama.</li>
+                            <li>Membiasakan perilaku ikhlas dan tawakal hanya kepada Allah Swt.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mt-20">
+                    <h3><i class="fas fa-route text-emerald"></i> Alur Kegiatan Belajar</h3>
+                    <div class="flow-steps">
+                        <div class="flow-step"><span>1</span> Baca Petunjuk</div>
+                        <div class="flow-step"><span>2</span> Pelajari Materi</div>
+                        <div class="flow-step"><span>3</span> Simak Video</div>
+                        <div class="flow-step"><span>4</span> Analisis Kasus</div>
+                        <div class="flow-step"><span>5</span> Main Game</div>
+                        <div class="flow-step"><span>6</span> Kerjakan Evaluasi</div>
+                        <div class="flow-step"><span>7</span> Isi Refleksi</div>
+                        <div class="flow-step"><span>8</span> Kirim Hasil</div>
+                    </div>
+                </div>
+
+                <div class="section-nav-footer">
+                    <div></div>
+                    <button class="btn-primary" onclick="bukaMenu('menu-materi')">Lanjut ke Materi <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 2. MENU MATERI PEMBELAJARAN -->
+            <section id="menu-materi" class="content-section">
+                <div class="section-header flex-between">
+                    <div>
+                        <span class="tag">Langkah 2</span>
+                        <h1>Materi Pembelajaran</h1>
+                        <p>Pelajari setiap topik secara bertahap menggunakan tab navigasi di bawah ini.</p>
+                    </div>
+                    <a id="btn-google-docs" href="#" target="_blank" class="btn-docs" onclick="bukaGoogleDocs(event)">
+                        <i class="fas fa-file-alt"></i> BACA MATERI LENGKAP (Google Docs)
+                    </a>
+                </div>
+
+                <!-- Tab Sub-Materi -->
+                <div class="materi-tabs" id="materi-tabs">
+                    <button class="tab-btn active" onclick="pilihSubMateri(0)">1. Pengertian & Tauhid</button>
+                    <button class="tab-btn" onclick="pilihSubMateri(1)">2. Dalil Al-Qur'an</button>
+                    <button class="tab-btn" onclick="pilihSubMateri(2)">3. Jenis & Perbedaan</button>
+                    <button class="tab-btn" onclick="pilihSubMateri(3)">4. Contoh Keseharian</button>
+                    <button class="tab-btn" onclick="pilihSubMateri(4)">5. Dampak & Solusi</button>
+                </div>
+
+                <!-- Kontainer Isi Sub-Materi Dinamis -->
+                <div id="materi-content-box" class="card materi-box">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+
+                <div class="section-nav-footer">
+                    <button class="btn-secondary" onclick="bukaMenu('menu-petunjuk')"><i class="fas fa-arrow-left"></i> Petunjuk</button>
+                    <button class="btn-primary" onclick="bukaMenu('menu-video')">Lanjut ke Video <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 3. MENU VIDEO PEMBELAJARAN -->
+            <section id="menu-video" class="content-section">
+                <div class="section-header">
+                    <span class="tag">Langkah 3</span>
+                    <h1>Video Pembelajaran</h1>
+                    <p>Simak tayangan edukatif berikut untuk memperdalam pemahaman visual mengenai bahaya syirik.</p>
+                </div>
+
+                <div class="card">
+                    <div class="video-responsive">
+                        <!-- Ganti ID video YouTube di src sesuai kebutuhan guru -->
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" 
+                                title="Video Pembelajaran Akidah: Mengenal Syirik" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen></iframe>
+                    </div>
+                    <p class="video-caption"><i class="fas fa-info-circle"></i> <em>Catatan Guru: Anda dapat mengganti tautan embed YouTube pada file <code>index.html</code> bagian <code>iframe src</code> dengan video kajian akidah pilihan sekolah.</em></p>
+                </div>
+
+                <div class="card mt-20 bg-cream">
+                    <h3><i class="fas fa-lightbulb text-gold"></i> Pertanyaan Pemantik Setelah Menonton</h3>
+                    <ol class="styled-list">
+                        <li>Mengapa banyak orang di era modern yang tetap terjebak dalam praktik perdukunan atau ramalan meskipun teknologi sudah maju?</li>
+                        <li>Apa perbedaan mendasar antara ikhtiar (usaha medis/ilmiah) dengan bergantung pada benda-benda yang dianggap keramat?</li>
+                        <li>Bagaimana sikap seorang pelajar Muslim ketika melihat teman sebaya mempercayai zodiak atau ramalan nasib?</li>
+                    </ol>
+                </div>
+
+                <div class="section-nav-footer">
+                    <button class="btn-secondary" onclick="bukaMenu('menu-petunjuk')"><i class="fas fa-home"></i> Kembali ke Menu Utama</button>
+                    <button class="btn-primary" onclick="bukaMenu('menu-kasus')">Lanjut ke Studi Kasus <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 4. MENU STUDI KASUS -->
+            <section id="menu-kasus" class="content-section">
+                <div class="section-header">
+                    <span class="tag">Langkah 4</span>
+                    <h1>Studi Kasus Kontekstual</h1>
+                    <p>Analisis 5 situasi nyata di masyarakat dan remaja. Pilih analisis yang paling tepat menurut prinsip Akidah Islam.</p>
+                </div>
+
+                <div class="adab-notice">
+                    <i class="fas fa-balance-scale"></i>
+                    <div>
+                        <strong>Prinsip Penting dalam Mempelajari Syirik:</strong>
+                        <p>Mempelajari definisi syirik bertujuan untuk <strong>membentengi diri sendiri</strong>, bukan untuk mudah memvonis atau mengkafirkan (<em>takfir</em>) orang lain. Dalam Islam terdapat perbedaan antara perbuatan syirik besar, syirik kecil, dosa maksiat biasa, serta perilaku keliru karena ketidaktahuan (<em>jahil</em>).</p>
+                    </div>
+                </div>
+
+                <div id="kasus-container">
+                    <!-- 5 Studi Kasus Dirender oleh JS -->
+                </div>
+
+                <div class="section-nav-footer">
+                    <button class="btn-secondary" onclick="bukaMenu('menu-video')"><i class="fas fa-arrow-left"></i> Video</button>
+                    <button class="btn-primary" onclick="bukaMenu('menu-game')">Lanjut ke Game Edukasi <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 5. MENU GAME EDUKASI -->
+            <section id="menu-game" class="content-section">
+                <div class="section-header">
+                    <span class="tag">Langkah 5</span>
+                    <h1>Arena Game Edukasi</h1>
+                    <p>Uji ketangkasan berpikirmu melalui 4 mode permainan interaktif dengan umpan balik langsung!</p>
+                </div>
+
+                <div class="game-selector">
+                    <button class="game-tab active" onclick="pilihGame(1)"><i class="fas fa-check-double"></i> 1. Benar / Salah</button>
+                    <button class="game-tab" onclick="pilihGame(2)"><i class="fas fa-link"></i> 2. Cocokkan Istilah</button>
+                    <button class="game-tab" onclick="pilihGame(3)"><i class="fas fa-layer-group"></i> 3. Pilih Kategori</button>
+                    <button class="game-tab" onclick="pilihGame(4)"><i class="fas fa-theater-masks"></i> 4. Tebak Ilustrasi</button>
+                </div>
+
+                <div id="game-arena" class="card game-box">
+                    <!-- Area Game Dirender oleh JS -->
+                </div>
+
+                <div class="section-nav-footer">
+                    <button class="btn-secondary" onclick="bukaMenu('menu-kasus')"><i class="fas fa-arrow-left"></i> Studi Kasus</button>
+                    <button class="btn-primary" onclick="bukaMenu('menu-evaluasi')">Lanjut ke Evaluasi <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 6. MENU EVALUASI (15 SOAL) -->
+            <section id="menu-evaluasi" class="content-section">
+                <div class="section-header">
+                    <span class="tag">Langkah 6</span>
+                    <h1>Evaluasi Akhir (15 Soal)</h1>
+                    <p>Jawab seluruh 15 soal pilihan ganda berikut. Nilai dan pembahasan akan muncul otomatis setelah selesai.</p>
+                </div>
+
+                <div id="evaluasi-container">
+                    <!-- Soal Evaluasi Dirender oleh JS -->
+                </div>
+
+                <div id="evaluasi-action" class="text-center mt-20">
+                    <button class="btn-primary-gold" onclick="submitEvaluasi()">
+                        <i class="fas fa-paper-plane"></i> SELESAI & LIHAT NILAI
+                    </button>
+                </div>
+
+                <div id="evaluasi-result-summary" class="card result-banner hidden mt-20">
+                    <!-- Ringkasan Nilai Muncul Setelah Submit -->
+                </div>
+
+                <div class="section-nav-footer">
+                    <button class="btn-secondary" onclick="bukaMenu('menu-game')"><i class="fas fa-arrow-left"></i> Game Edukasi</button>
+                    <button class="btn-primary" onclick="bukaMenu('menu-refleksi')">Lanjut ke Refleksi <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 7. MENU REFLEKSI -->
+            <section id="menu-refleksi" class="content-section">
+                <div class="section-header">
+                    <span class="tag">Langkah 7</span>
+                    <h1>Refleksi Pemahaman Diri</h1>
+                    <p>Tuliskan pemikiran dan komitmenmu secara jujur setelah mempelajari materi ini.</p>
+                </div>
+
+                <div class="card">
+                    <div class="form-group">
+                        <label for="refleksi-1"><strong>1. Apa hal baru yang kamu pelajari tentang syirik?</strong></label>
+                        <textarea id="refleksi-1" rows="3" placeholder="Tuliskan pemahaman barumu di sini..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="refleksi-2"><strong>2. Mengapa seorang muslim harus menjauhi syirik?</strong></label>
+                        <textarea id="refleksi-2" rows="3" placeholder="Jelaskan alasan dan dampaknya bagi kehidupan dunia & akhirat..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="refleksi-3"><strong>3. Bagaimana cara menerapkan tauhid dalam kehidupan sehari-hari?</strong></label>
+                        <textarea id="refleksi-3" rows="3" placeholder="Tuliskan langkah nyata yang akan kamu lakukan sebagai pelajar..."></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="simpanRefleksi()">
+                        <i class="fas fa-save"></i> Simpan Refleksi
+                    </button>
+                    <span id="refleksi-status" class="status-msg"></span>
+                </div>
+
+                <div class="section-nav-footer">
+                    <button class="btn-secondary" onclick="bukaMenu('menu-evaluasi')"><i class="fas fa-arrow-left"></i> Evaluasi</button>
+                    <button class="btn-primary" onclick="bukaMenu('menu-hasil')">Lihat Hasil Belajar <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 8. MENU HASIL BELAJAR & KIRIM KE SPREADSHEET -->
+            <section id="menu-hasil" class="content-section">
+                <div class="section-header">
+                    <span class="tag">Langkah 8</span>
+                    <h1>Laporan Hasil Belajar</h1>
+                    <p>Rekapitulasi capaian belajarmu dan pengiriman laporan ke Google Spreadsheet Guru.</p>
+                </div>
+
+                <div class="card certificate-card">
+                    <div class="cert-header">
+                        <i class="fas fa-award cert-badge"></i>
+                        <h2>REKAP CAPAIAN PESERTA DIDIK</h2>
+                        <p>Mata Pelajaran Akidah Akhlak / PAI • Kelas XII SMA</p>
+                    </div>
+
+                    <div class="cert-grid">
+                        <div class="cert-item">
+                            <span>Nama Peserta Didik</span>
+                            <strong id="res-nama">-</strong>
+                        </div>
+                        <div class="cert-item">
+                            <span>Kelas</span>
+                            <strong id="res-kelas">-</strong>
+                        </div>
+                        <div class="cert-item">
+                            <span>Nilai Evaluasi</span>
+                            <strong id="res-nilai" class="score-highlight">0</strong>
+                        </div>
+                        <div class="cert-item">
+                            <span>Jawaban Benar / Salah</span>
+                            <strong><span id="res-benar" class="text-green">0</span> Benar / <span id="res-salah" class="text-red">0</span> Salah</strong>
+                        </div>
+                        <div class="cert-item">
+                            <span>Waktu Pengerjaan</span>
+                            <strong id="res-waktu">-</strong>
+                        </div>
+                        <div class="cert-item">
+                            <span>Status Refleksi</span>
+                            <strong id="res-refleksi-status">Belum Diisi</strong>
+                        </div>
+                    </div>
+
+                    <div class="cert-conclusion" id="res-kesimpulan">
+                        Silakan kerjakan menu Evaluasi dan Refleksi terlebih dahulu untuk melihat kesimpulan hasil belajarmu.
+                    </div>
+
+                    <div class="cert-actions">
+                        <button id="btn-kirim-sheets" class="btn-primary-gold" onclick="kirimKeGoogleSheets()">
+                            <i class="fas fa-cloud-upload-alt"></i> KIRIM HASIL KE GURU (SPREADSHEET)
+                        </button>
+                        <a id="btn-lihat-sheets" href="#" target="_blank" class="btn-outline" onclick="bukaGoogleSheets(event)">
+                            <i class="fas fa-table"></i> Buka Rekap Spreadsheet
+                        </a>
+                    </div>
+                    <p id="sheets-feedback" class="text-center mt-10"></p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
