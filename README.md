@@ -1,0 +1,1 @@
+# AqidahSMAkelas12
